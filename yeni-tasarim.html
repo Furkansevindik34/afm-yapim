@@ -205,13 +205,49 @@ section{padding:110px 0}
 .project-info p{
  font-size:13px;color:#b9b1a4;line-height:1.9;
 }
+
 /* VALUES */
-.values{background:#111}
-.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.value{background:#111;padding:38px 30px;text-align:center}
-.value-number{font-family:"Cormorant Garamond",serif;font-size:35px;color:var(--gold)}
-.value h3{font-size:13px;letter-spacing:2px;margin:15px 0}
-.value p{font-size:12px;line-height:1.8;color:var(--muted)}
+.values{
+ background:linear-gradient(180deg,#090909,#19140d 50%,#090909);
+}
+.value-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+ background:transparent;
+ border:0;
+}
+.value{
+ background:linear-gradient(145deg,#1b170f,#0b0b0b);
+ padding:45px 30px;
+ text-align:center;
+ border:1px solid rgba(202,160,86,.35);
+ box-shadow:0 12px 30px rgba(0,0,0,.35);
+ transition:.35s;
+}
+.value:hover{
+ transform:translateY(-8px);
+ border-color:#d8ad62;
+ box-shadow:0 18px 40px rgba(202,160,86,.16);
+}
+.value-number{
+ font-family:"Cormorant Garamond",serif;
+ font-size:42px;
+ color:#d8ad62;
+ text-shadow:0 0 20px rgba(218,165,75,.25);
+}
+.value h3{
+ font-size:13px;
+ letter-spacing:2px;
+ margin:18px 0;
+ color:#f5ead6;
+}
+.value p{
+ font-size:12px;
+ line-height:1.9;
+ color:#c1b8a8;
+}
+
 
 /* CONTACT */
 .contact{background:#080808;text-align:center}
