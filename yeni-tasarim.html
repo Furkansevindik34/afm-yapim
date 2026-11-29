@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="AFM Yapım - 1996'dan beri sinema, televizyon ve profesyonel prodüksiyon.">
+<title>AFM Yapım | Hikâyelerin Gücü</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#c6a66b;
+  --gold-light:#e5c98e;
+  --black:#080808;
+  --white:#f7f5ef;
+  --muted:#aaa49a;
+  --line:rgba(198,166,107,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,90%);margin:auto}
+
+/* HEADER */
+header{
+ position:absolute;top:0;left:0;width:100%;z-index:10;
+ border-bottom:1px solid rgba(255,255,255,.12);
+}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Cormorant Garamond",serif;font-size:34px;letter-spacing:5px;color:var(--gold)}
+.logo span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:7px;text-align:center;color:white}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#eee;transition:.3s}
+nav a:hover{color:var(--gold)}
+.menu-button{display:none;background:none;color:white;font-size:25px}
+
+/* HERO */
+.hero{
+ min-height:780px;height:100vh;max-height:950px;
+ display:flex;align-items:center;position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62) 55%,rgba(0,0,0,.35)),
+ linear-gradient(0deg,#080808 0%,transparent 40%),
+ url("images/capkinlar-oteli-poster.jpg.jpeg") center/cover no-repeat;
+}
+.hero-content{position:relative;z-index:2;padding-top:80px;max-width:760px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:25px}
+.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,9vw,112px);font-weight:400;line-height:.95;letter-spacing:-2px}
+.hero h1 span{color:var(--gold);display:block}
+.hero-description{color:#d0ccc5;font-size:15px;line-height:2;max-width:510px;margin:30px 0}
+.actions{display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:16px 27px;border:1px solid var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn.primary{background:var(--gold);color:#080808}
+.btn:hover{background:var(--gold-light);color:#080808;border-color:var(--gold-light)}
+.hero-note{position:absolute;bottom:35px;right:5%;color:#aaa;font-size:10px;letter-spacing:3px}
+
+/* SECTIONS */
+section{padding:110px 0}
+.section-top{text-align:center;margin-bottom:55px}
+.kicker{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:15px}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(42px,6vw,65px);font-weight:400}
+.section-desc{color:var(--muted);font-size:14px;line-height:1.9;margin:15px auto 0;max-width:580px}
+
+/* ABOUT */
+.about{background:#10100f}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.about-mark{min-height:400px;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,#282219,#10100f 65%)}
+.about-mark strong{font-family:"Cormorant Garamond",serif;font-size:100px;letter-spacing:12px;color:var(--gold);font-weight:400}
+.about-copy h2{font-family:"Cormorant Garamond",serif;font-size:54px;font-weight:400;line-height:1.05;margin-bottom:25px}
+.about-copy h2 span{color:var(--gold)}
+.about-copy p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:18px}
+.stats{display:flex;gap:35px;margin-top:35px}
+.stat strong{display:block;font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:40px;font-weight:400}
+.stat span{font-size:10px;color:#aaa;letter-spacing:2px}
+
+/* PROJECTS */
+.projects{background:#080808}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.project-card{border:1px solid var(--line);background:#111;overflow:hidden;transition:.35s}
+.project-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.video{aspect-ratio:16/9;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+.project-info{padding:27px}
+.project-type{font-size:10px;color:var(--gold);letter-spacing:3px}
+.project-info h3{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400;margin:10px 0}
+.project-info p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* VALUES */
+.values{background:#111}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.value{background:#111;padding:38px 30px;text-align:center}
+.value-number{font-family:"Cormorant Garamond",serif;font-size:35px;color:var(--gold)}
+.value h3{font-size:13px;letter-spacing:2px;margin:15px 0}
+.value p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* CONTACT */
+.contact{background:#080808;text-align:center}
+.contact-box{border:1px solid var(--line);padding:65px 25px;background:linear-gradient(135deg,#17140e,#0b0b0b)}
+.contact-box h2{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,6vw,65px);font-weight:400}
+.contact-box p{color:var(--muted);margin:20px 0 30px;font-size:14px}
+.contact-links{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.contact-links a{border:1px solid var(--line);padding:14px 20px;font-size:12px;transition:.3s}
+.contact-links a:hover{background:var(--gold);color:#080808}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-logo{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:25px;letter-spacing:4px}
+footer p{font-size:11px;color:#888}
+
+@media(max-width:760px){
+ .nav{height:75px}
+ nav{display:none;position:absolute;top:75px;left:0;width:100%;background:#101010;padding:25px;flex-direction:column;gap:22px}
+ nav.open{display:flex}
+ .menu-button{display:block}
+ .hero{min-height:700px;height:90vh;background-position:58% center}
+ .hero-content{padding-top:70px}
+ section{padding:75px 0}
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .about-mark{min-height:250px}
+ .about-mark strong{font-size:75px}
+ .project-grid{grid-template-columns:1fr}
+ .value-grid{grid-template-columns:1fr}
+ .stats{gap:20px}
+ .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#anasayfa" class="logo">AFM<span>YAPIM</span></a>
+  <nav id="navigation">
+   <a href="#anasayfa">Ana Sayfa</a>
+   <a href="#hakkimizda">Hakkımızda</a>
+   <a href="#projeler">Projeler</a>
+   <a href="#ilkelerimiz">İlkelerimiz</a>
+   <a href="#iletisim">İletişim</a>
+  </nav>
+  <button class="menu-button" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="anasayfa">
+ <div class="container hero-content">
+  <p class="eyebrow">1996'dan beri hikâyelerin peşinde</p>
+  <h1>Hikâyeler<span>iz bırakır.</span></h1>
+  <p class="hero-description">Sinema, televizyon ve prodüksiyon dünyasında güçlü fikirleri etkileyici hikâyelere dönüştürüyoruz.</p>
+  <div class="actions">
+   <a class="btn primary" href="#projeler">Projelerimizi keşfedin</a>
+   <a class="btn" href="#hakkimizda">AFM Yapım'ı tanıyın</a>
+  </div>
+ </div>
+ <div class="hero-note">AFM YAPIM · SİNEMA · PRODÜKSİYON</div>
+</section>
+
+<section class="about" id="hakkimizda">
+ <div class="container about-grid">
+  <div class="about-mark"><strong>AFM</strong></div>
+  <div class="about-copy">
+   <p class="kicker">BİZ KİMİZ?</p>
+   <h2>Her hikâyenin<br><span>bir ruhu vardır.</span></h2>
+   <p>AFM Yapım, 1996 yılından bu yana sinema, televizyon ve profesyonel prodüksiyon alanlarında çalışmalar yürüten bir yapım şirketidir.</p>
+   <p>Yaratıcı fikirleri güçlü anlatımlarla buluşturuyor, her projeye kendi özgün değerini katıyoruz.</p>
+   <div class="stats">
+    <div class="stat"><strong>1996</strong><span>KURULUŞ</span></div>
+    <div class="stat"><strong>AFM</strong><span>YAPIM</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="projects" id="projeler">
+ <div class="container">
+  <div class="section-top">
+   <p class="kicker">AFM YAPIM SUNAR</p>
+   <h2 class="section-title">Projelerimiz</h2>
+   <p class="section-desc">Hayata geçirdiğimiz projelerden seçkiler.</p>
+  </div>
+  <div class="project-grid">
+   <article class="project-card">
+    <div class="video">
+     <iframe src="https://www.youtube.com/embed/tBDQ-RhM6ZY" title="Duy Baba" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="project-info">
+     <span class="project-type">FİLM</span>
+     <h3>Duy Baba</h3>
+     <p>Film ve görsel hikâye anlatımı.</p>
+    </div>
+   </article>
+   <article class="project-card">
+    <div class="video">
+     <iframe src="https://www.youtube.com/embed/59ilh2O8L9o" title="Çapkınlar Oteli fragmanı" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="project-info">
+     <span class="project-type">SİNEMA FİLMİ</span>
+     <h3>Çapkınlar Oteli</h3>
+     <p>Çapkınlar Oteli sinema filmi resmî fragmanı.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="values" id="ilkelerimiz">
+ <div class="container">
+  <div class="section-top">
+   <p class="kicker">AFM YAPIM ANLAYIŞI</p>
+   <h2 class="section-title">Değerlerimiz</h2>
+  </div>
+  <div class="value-grid">
+   <article class="value">
+    <div class="value-number">01</div>
+    <h3>YARATICILIK</h3>
+    <p>Her projeye özgün bir bakış açısı ve güçlü bir anlatım kazandırırız.</p>
+   </article>
+   <article class="value">
+    <div class="value-number">02</div>
+    <h3>KALİTE</h3>
+    <p>Üretimin her aşamasında profesyonelliği ve özeni esas alırız.</p>
+   </article>
+   <article class="value">
+    <div class="value-number">03</div>
+    <h3>GÜVEN</h3>
+    <p>İş ortaklarımız ve izleyicilerimizle uzun soluklu bağlar kurarız.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="iletisim">
+ <div class="container">
+  <div class="contact-box">
+   <p class="kicker">BİZİMLE İLETİŞİME GEÇİN</p>
+   <h2>Yeni hikâyeler için<br>birlikte çalışalım.</h2>
+   <p>Proje, iş birliği ve diğer tüm sorularınız için bize ulaşın.</p>
+   <div class="contact-links">
+    <a href="mailto:afmofficialll@gmail.com">E-POSTA GÖNDER</a>
+    <a href="https://www.instagram.com/afm_yapimofficialll/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+    <a href="tel:+905376304906">TELEFON</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div class="footer-logo">AFM YAPIM</div>
+  <p>© 2026 AFM Yapım. Tüm hakları saklıdır.</p>
+  <p>1996'dan beri hikâyelerin peşinde.</p>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
+}
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navigation").classList.remove("open");
+ });
+});
+</script>
+
+</body>
+</html>
