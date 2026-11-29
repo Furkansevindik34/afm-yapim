@@ -4,131 +4,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFM YAPIM | Film ve Dizi Yapım</title>
-<meta name="description" content="AFM Yapım resmi internet sitesi. Sinema, televizyon ve yaratıcı yapım projeleri.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080808">
+<title>AFM YAPIM | Hikâyeler Hayat Bulur</title>
+<meta name="description" content="AFM Yapım - Sinema, televizyon ve yaratıcı yapım dünyası.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root {
+ --bg:#080808;
+ --gold:#c9a76b;
+ --gold-light:#e5c990;
+ --white:#f5f1e9;
+ --muted:#aaa49a;
+ --line:rgba(201,167,107,.25);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#090909;color:#f5f0e8;font-family:Inter,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-header{position:absolute;top:0;left:0;width:100%;z-index:5;border-bottom:1px solid #ffffff22}
-.nav{height:100px;max-width:1300px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:"Cormorant Garamond",serif;color:#d6b16d;font-size:38px;letter-spacing:7px}
-.logo small{display:block;text-align:center;font:9px Inter,sans-serif;letter-spacing:7px;color:#eee}
-nav{display:flex;gap:30px}
-nav a{font-size:10px;letter-spacing:2px;color:#eee;transition:.3s}
-nav a:hover{color:#d6b16d}
-.hero{min-height:780px;height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#80602d88,transparent 30%),radial-gradient(ellipse at 85% 80%,#49331888,transparent 35%),linear-gradient(110deg,#050505 15%,#17130d 65%,#080808)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#050505bb 48%,transparent 100%),linear-gradient(0deg,#090909,transparent 35%)}
-.hero-content{position:relative;z-index:2;max-width:1200px;width:100%;margin:auto;padding:120px 30px 50px}
-.eyebrow{color:#d6b16d;font-size:10px;letter-spacing:5px;margin-bottom:28px}
-h1{font:500 clamp(65px,10vw,130px)/.9 "Cormorant Garamond",serif;letter-spacing:3px}
-h1 span{color:#d6b16d}
-.hero-text{max-width:480px;color:#bdb5a7;font-size:14px;line-height:2;margin:30px 0}
-.button{display:inline-block;border:1px solid #c7a363;padding:16px 27px;color:#e2c487;font-size:10px;letter-spacing:3px;transition:.3s}
-.button:hover{background:#c7a363;color:#090909}
-.scroll{position:absolute;z-index:2;bottom:35px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:4px;color:#b9a57e}
-section{padding:110px 25px}
-.wrap{max-width:1200px;margin:auto}
-.section-label{font-size:10px;letter-spacing:4px;color:#c7a363;margin-bottom:20px}
-h2{font:500 clamp(42px,6vw,70px)/1.05 "Cormorant Garamond",serif}
-.about{background:linear-gradient(120deg,#111,#19150e,#0a0a0a)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.about-mark{height:390px;border:1px solid #c7a36366;display:grid;place-items:center;background:radial-gradient(ellipse,#c7a36333,transparent 60%)}
-.about-mark strong{font:100px "Cormorant Garamond",serif;color:#d6b16d;letter-spacing:12px}
-.about-copy p{color:#bdb5a7;font-size:14px;line-height:2;margin-top:25px}
-.projects{background:#090909}
-.project-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
+button{font-family:inherit}
+::selection{background:var(--gold);color:#080808}
+
+/* LOADER */
+.loader{
+ position:fixed;inset:0;background:#080808;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ transition:opacity .7s,visibility .7s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-logo{
+ font:70px "Cormorant Garamond",serif;color:var(--gold);
+ letter-spacing:15px;animation:pulse 1.4s infinite alternate;
+}
+.loader-logo small{display:block;text-align:center;font:10px Inter;letter-spacing:8px;color:white}
+@keyframes pulse{to{opacity:.35;transform:scale(.97)}}
+
+/* HEADER */
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ transition:.4s;border-bottom:1px solid transparent;
+}
+header.scrolled{background:rgba(8,8,8,.94);backdrop-filter:blur(15px);border-color:var(--line)}
+.nav{
+ max-width:1400px;margin:auto;height:95px;padding:0 45px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font:40px "Cormorant Garamond",serif;color:var(--gold);letter-spacing:7px;line-height:.8}
+.logo small{display:block;text-align:center;font:9px Inter;letter-spacing:8px;color:white;margin-top:9px}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:9px;letter-spacing:2px;color:#eee;transition:.3s}
+nav a:hover{color:var(--gold)}
+.nav-contact{border:1px solid var(--line);padding:13px 20px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+
+/* HERO */
+.hero{
+ height:100vh;min-height:700px;position:relative;
+ display:flex;align-items:center;overflow:hidden;
+ background:#111;
+}
+.hero-bg{
+ position:absolute;inset:0;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.5) 55%,rgba(0,0,0,.18)),
+ linear-gradient(0deg,#080808,transparent 40%),
+ url("https://images.unsplash.com/photo-1485846234645-a62644f84728?q=85&w=2200") center/cover;
+ transform:scale(1.05);animation:heroZoom 18s infinite alternate;
+}
+@keyframes heroZoom{to{transform:scale(1.13)}}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1300px;margin:auto;padding:140px 45px 70px}
+.eyebrow{color:var(--gold-light);font-size:10px;letter-spacing:6px;margin-bottom:30px}
+.hero h1{
+ font:500 clamp(65px,10vw,145px)/.85 "Cormorant Garamond",serif;
+ letter-spacing:2px;max-width:1000px;
+}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero-text{max-width:470px;color:#c2beb7;font-size:13px;line-height:2;margin:35px 0}
+.button{
+ display:inline-flex;align-items:center;gap:20px;
+ padding:17px 25px;border:1px solid var(--gold);
+ color:var(--gold-light);font-size:9px;letter-spacing:3px;
+ transition:.35s;
+}
+.button:hover{background:var(--gold);color:#080808}
+.button span{font-size:18px}
+.hero-bottom{
+ position:absolute;bottom:35px;left:45px;right:45px;
+ display:flex;justify-content:space-between;align-items:center;
+ z-index:2;color:#aaa;font-size:9px;letter-spacing:3px;
+}
+.scroll-line{width:65px;height:1px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:12px}
+
+/* GENERAL */
+section{padding:125px 35px}
+.wrap{max-width:1250px;margin:auto}
+.section-top{margin-bottom:55px}
+.label{color:var(--gold);font-size:9px;letter-spacing:5px;margin-bottom:20px}
+.heading{font:500 clamp(45px,6vw,78px)/.95 "Cormorant Garamond",serif}
+.heading span{color:var(--gold);font-style:italic}
+.section-description{color:var(--muted);font-size:13px;line-height:2;max-width:530px;margin-top:22px}
+
+/* ABOUT */
+.about{background:linear-gradient(130deg,#111,#15120d,#090909)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-visual{
+ height:480px;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#282016,#0c0b09);
+ border:1px solid var(--line);
+ display:grid;place-items:center;
+}
+.about-visual:before{
+ content:"";position:absolute;inset:15px;border:1px solid #c9a76b44;
+}
+.about-visual strong{
+ font:140px "Cormorant Garamond",serif;color:var(--gold);
+ letter-spacing:12px;text-shadow:0 0 60px #c9a76b44;
+}
+.about-visual small{position:absolute;bottom:45px;letter-spacing:8px;font-size:9px;color:#aaa}
+.about-copy p{font-size:13px;color:#b6b0a6;line-height:2.2;margin-top:25px}
+.stats{display:flex;gap:50px;margin-top:45px;border-top:1px solid var(--line);padding-top:30px}
+.stat strong{font:43px "Cormorant Garamond",serif;color:var(--gold)}
+.stat span{display:block;font-size:9px;letter-spacing:2px;color:#aaa;margin-top:5px}
+
+/* PROJECTS */
+.projects{background:#080808}
+.project-heading{display:flex;justify-content:space-between;align-items:end}
 .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
-.project-card{background:#12110e;border:1px solid #c7a36355;transition:.3s}
-.project-card:hover{transform:translateY(-7px);border-color:#d6b16d}
-.project-image{height:260px;background:radial-gradient(ellipse at 70% 40%,#775a2e,#21190f 50%,#090909);display:grid;place-items:center}
-.project-image span{font:40px "Cormorant Garamond",serif;color:#d6b16d;letter-spacing:5px}
-.project-info{padding:27px}
-.project-info small{color:#c7a363;letter-spacing:3px;font-size:9px}
-.project-info h3{font:36px "Cormorant Garamond",serif;margin:12px 0}
-.project-info p{color:#aaa;font-size:12px;line-height:1.8}
-.contact{text-align:center;background:linear-gradient(130deg,#17130d,#080808)}
-.contact p{color:#aaa;margin:25px 0 35px;line-height:2}
-footer{border-top:1px solid #ffffff22;padding:35px 25px;color:#888;font-size:10px;letter-spacing:1px}
-.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px}
-@media(max-width:750px){
-.nav{height:80px;padding:0 18px}
-.logo{font-size:30px}
-nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
-nav a{font-size:8px;letter-spacing:1px}
-.hero{min-height:700px}
-.hero-content{padding:120px 22px 50px}
-.about-grid{grid-template-columns:1fr;gap:35px}
-.about-mark{height:250px}
-.about-mark strong{font-size:70px}
-.project-heading{display:block}
-.project-grid{grid-template-columns:1fr}
-.project-image{height:220px}
-section{padding:75px 20px}
-.footer-inner{flex-direction:column;text-align:center}
+.project-card{position:relative;background:#111;overflow:hidden;cursor:pointer}
+.project-image{height:440px;position:relative;overflow:hidden;background:#19140d}
+.project-image img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ transition:transform .8s,filter .5s;
+ filter:brightness(.65);
+}
+.project-card:hover .project-image img{transform:scale(1.07);filter:brightness(.9)}
+.project-image:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#080808 0%,transparent 65%);
+}
+.project-number{position:absolute;top:25px;left:25px;z-index:2;color:var(--gold);font-size:10px;letter-spacing:3px}
+.project-info{padding:0 30px 35px;position:relative;margin-top:-90px;z-index:3}
+.project-info small{font-size:9px;letter-spacing:4px;color:var(--gold)}
+.project-info h3{font:48px "Cormorant Garamond",serif;margin:12px 0}
+.project-info p{font-size:11px;color:#aaa;line-height:1.8}
+.project-link{display:inline-block;margin-top:20px;color:var(--gold);font-size:9px;letter-spacing:3px}
+.project-link span{margin-left:10px}
+
+/* FEATURE */
+.feature{
+ min-height:440px;display:flex;align-items:center;text-align:center;
+ background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+ url("https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=85&w=1800") center/cover fixed;
+}
+.feature .wrap{width:100%}
+.feature h2{font:italic clamp(45px,7vw,85px) "Cormorant Garamond",serif}
+.feature p{color:#bbb;font-size:12px;letter-spacing:3px;margin-top:25px}
+
+/* TEAM */
+.team{background:#111}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.team-card{height:340px;background:linear-gradient(145deg,#292116,#111);border:1px solid var(--line);display:flex;align-items:end;padding:25px;position:relative;overflow:hidden}
+.team-card:before{content:"AFM";position:absolute;top:25px;right:20px;font:75px "Cormorant Garamond",serif;color:#c9a76b16}
+.team-card h3{font:35px "Cormorant Garamond",serif}
+.team-card p{font-size:9px;color:var(--gold);letter-spacing:3px;margin-top:8px}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery-item{height:270px;overflow:hidden;background:#17130d}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%);transition:.6s}
+.gallery-item:hover img{transform:scale(1.08);filter:grayscale(0)}
+
+/* CONTACT */
+.contact{text-align:center;background:linear-gradient(140deg,#17130e,#090909)}
+.contact .section-description{margin:25px auto 35px}
+.contact-details{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;margin-top:60px}
+.contact-details div{color:#aaa;font-size:11px;line-height:2}
+.contact-details strong{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-bottom:10px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:35px}
+.footer-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:20px;color:#888;font-size:9px;letter-spacing:2px}
+.footer-logo{font:28px "Cormorant Garamond",serif;color:var(--gold);letter-spacing:5px}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;right:25px;bottom:25px;z-index:90;
+ width:55px;height:55px;border-radius:50%;
+ background:#c9a76b;color:#080808;display:grid;place-items:center;
+ font-size:25px;box-shadow:0 5px 25px #0008;transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.1)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .nav{padding:0 25px}
+ nav{gap:15px}
+ nav a{font-size:8px}
+ .about-grid{gap:40px}
+ .project-image{height:350px}
+}
+@media(max-width:700px){
+ .nav{height:80px;padding:0 20px}
+ .logo{font-size:33px}
+ .menu-btn{display:block}
+ nav{
+  position:absolute;top:80px;left:0;width:100%;
+  background:#090909;display:none;flex-direction:column;
+  align-items:stretch;gap:0;padding:15px 25px 25px;
+  border-bottom:1px solid var(--line);
+ }
+ nav.open{display:flex}
+ nav a{padding:16px 0;border-bottom:1px solid #ffffff12;font-size:10px}
+ .nav-contact{border:0;padding:16px 0}
+ .hero{min-height:700px}
+ .hero-content{padding:120px 25px 70px}
+ .hero-bottom{left:25px;right:25px;font-size:8px}
+ section{padding:85px 22px}
+ .about-grid{grid-template-columns:1fr;gap:40px}
+ .about-visual{height:280px}
+ .about-visual strong{font-size:90px}
+ .stats{gap:25px}
+ .stat strong{font-size:34px}
+ .project-grid{grid-template-columns:1fr}
+ .project-image{height:370px}
+ .project-info h3{font-size:40px}
+ .project-heading{display:block}
+ .team-grid{grid-template-columns:1fr}
+ .team-card{height:260px}
+ .gallery-grid{grid-template-columns:1fr 1fr}
+ .gallery-item{height:190px}
+ .feature{background-attachment:scroll}
+ .contact-details{gap:30px;flex-direction:column}
+ .footer-inner{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
+
 <body>
-<header>
-<div class="nav">
-<a class="logo" href="#">AFM<small>YAPIM</small></a>
-<nav>
-<a href="#anasayfa">ANA SAYFA</a>
-<a href="#hakkimizda">HAKKIMIZDA</a>
-<a href="#projeler">PROJELER</a>
-<a href="#iletisim">İLETİŞİM</a>
-</nav>
+
+<div class="loader" id="loader">
+ <div class="loader-logo">AFM<small>YAPIM</small></div>
 </div>
+
+<header id="header">
+ <div class="nav">
+  <a href="#anasayfa" class="logo">AFM<small>YAPIM</small></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+  <nav id="navMenu">
+   <a href="#anasayfa">ANA SAYFA</a>
+   <a href="#hakkimizda">AFM YAPIM</a>
+   <a href="#projeler">FİLMLER</a>
+   <a href="#kadro">KADRO</a>
+   <a href="#galeri">GALERİ</a>
+   <a href="#iletisim" class="nav-contact">İLETİŞİM ↗</a>
+  </nav>
+ </div>
 </header>
+
 <main>
+
 <section class="hero" id="anasayfa">
-<div class="hero-content">
-<div class="eyebrow">SİNEMA · TELEVİZYON · YAPIM</div>
-<h1>HİKÂYELER<br><span>HAYAT BULUR.</span></h1>
-<p class="hero-text">Güçlü hikâyeleri, yaratıcı bakış açısı ve sinemanın büyüsüyle buluşturuyoruz. AFM Yapım olarak her projede iz bırakan işler üretmek için çalışıyoruz.</p>
-<a class="button" href="#projeler">PROJELERİMİZİ KEŞFEDİN</a>
-</div>
-<div class="scroll">AŞAĞI KAYDIR</div>
+ <div class="hero-bg"></div>
+ <div class="hero-content">
+  <div class="eyebrow">SİNEMA · TELEVİZYON · YAPIM</div>
+  <h1>HİKÂYELER<br><span>HAYAT BULUR.</span></h1>
+  <p class="hero-text">
+   Güçlü hikâyeleri, yaratıcı bakış açısı ve sinemanın büyüsüyle buluşturuyoruz.
+   AFM Yapım olarak her projede iz bırakan işler üretmek için çalışıyoruz.
+  </p>
+  <a href="#projeler" class="button">PROJELERİMİZİ KEŞFEDİN <span>↗</span></a>
+ </div>
+ <div class="hero-bottom">
+  <span><i class="scroll-line"></i> AŞAĞI KAYDIR</span>
+  <span>AFM YAPIM © 2026</span>
+ </div>
 </section>
+
 <section class="about" id="hakkimizda">
-<div class="wrap about-grid">
-<div class="about-mark"><strong>AFM</strong></div>
-<div class="about-copy">
-<div class="section-label">BİZ KİMİZ?</div>
-<h2>Hikâyelerin<br><span style="color:#d6b16d">Gücüne</span> İnanıyoruz.</h2>
-<p>AFM Yapım, sinema ve televizyon dünyasında özgün hikâyeleri hayata geçirmek amacıyla üretim yapan bir yapım şirketidir. Her projeye yaratıcılık, titizlik ve güçlü bir ekip ruhuyla yaklaşır.</p>
-</div>
-</div>
+ <div class="wrap about-grid">
+  <div class="about-visual reveal">
+   <strong>AFM</strong>
+   <small>HİKÂYELER HAYAT BULUR</small>
+  </div>
+  <div class="about-copy reveal">
+   <div class="label">BİZ KİMİZ?</div>
+   <h2 class="heading">Hikâyelerin<br><span>Gücüne</span> İnanıyoruz.</h2>
+   <p>
+    AFM Yapım, sinema ve televizyon dünyasında özgün hikâyeleri hayata geçirmek amacıyla
+    üretim yapan bir yapım şirketidir. Her projeye yaratıcılık, titizlik ve güçlü bir ekip
+    ruhuyla yaklaşır. Amacımız izleyicilere unutulmaz deneyimler sunan yapımlar üretmektir.
+   </p>
+   <div class="stats">
+    <div class="stat"><strong>AFM</strong><span>YARATICI YAPIM</span></div>
+    <div class="stat"><strong>01</strong><span>GÜÇLÜ HİKÂYELER</span></div>
+    <div class="stat"><strong>∞</strong><span>SINIRSIZ HAYAL</span></div>
+   </div>
+  </div>
+ </div>
 </section>
+
 <section class="projects" id="projeler">
-<div class="wrap">
-<div class="project-heading">
-<div><div class="section-label">SEÇİLMİŞ YAPIMLAR</div><h2>Projelerimiz</h2></div>
-</div>
-<div class="project-grid">
-<article class="project-card">
-<div class="project-image"><span>AFM YAPIM</span></div>
-<div class="project-info"><small>SİNEMA FİLMİ</small><h3>Duy Baba</h3><p>AFM Yapım projelerinden Duy Baba.</p></div>
-</article>
-<article class="project-card">
-<div class="project-image"><span>AFM YAPIM</span></div>
-<div class="project-info"><small>SİNEMA FİLMİ</small><h3>Çapkınlar Oteli</h3><p>AFM Yapım projelerinden Çapkınlar Oteli.</p></div>
-</article>
-</div>
-</div>
+ <div class="wrap">
+  <div class="section-top project-heading reveal">
+   <div>
+    <div class="label">SEÇİLMİŞ YAPIMLAR</div>
+    <h2 class="heading">Projelerimiz<span>.</span></h2>
+    <p class="section-description">Her yapım, anlatılmayı bekleyen yeni bir hikâyedir.</p>
+   </div>
+  </div>
+
+  <div class="project-grid">
+
+   <article class="project-card reveal">
+    <div class="project-image">
+     <span class="project-number">01 / FİLM</span>
+     <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=85&w=1000" alt="Duy Baba film görseli" loading="lazy">
+    </div>
+    <div class="project-info">
+     <small>SİNEMA FİLMİ</small>
+     <h3>Duy Baba</h3>
+     <p>AFM Yapım projelerinden Duy Baba.</p>
+     <a href="https://afmyapim.com/" class="project-link">PROJEYİ İNCELE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal">
+    <div class="project-image">
+     <span class="project-number">02 / FİLM</span>
+     <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=85&w=1000" alt="Çapkınlar Oteli film görseli" loading="lazy">
+    </div>
+    <div class="project-info">
+     <small>SİNEMA FİLMİ</small>
+     <h3>Çapkınlar Oteli</h3>
+     <p>AFM Yapım projelerinden Çapkınlar Oteli.</p>
+     <a href="https://afmyapim.com/" class="project-link">PROJEYİ İNCELE <span>↗</span></a>
+    </div>
+   </article>
+
+  </div>
+ </div>
 </section>
+
+<section class="feature">
+ <div class="wrap reveal">
+  <div class="label">AFM YAPIM</div>
+  <h2>Her hikâyenin bir ruhu vardır.</h2>
+  <p>HAYAL ET · ÜRET · HAYAT VER</p>
+ </div>
+</section>
+
+<section class="team" id="kadro">
+ <div class="wrap">
+  <div class="section-top reveal">
+   <div class="label">BİZİM GÜCÜMÜZ</div>
+   <h2 class="heading">Yaratıcı <span>Ekip.</span></h2>
+   <p class="section-description">Her başarılı hikâyenin arkasında tutku ve emekle çalışan bir ekip vardır.</p>
+  </div>
+  <div class="team-grid">
+   <div class="team-card reveal"><div><h3>Yapım Ekibi</h3><p>PRODUCTION</p></div></div>
+   <div class="team-card reveal"><div><h3>Yönetmenler</h3><p>DIRECTION</p></div></div>
+   <div class="team-card reveal"><div><h3>Oyuncular</h3><p>CAST</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="galeri">
+ <div class="wrap">
+  <div class="section-top reveal">
+   <div class="label">GÖRSEL DÜNYAMIZ</div>
+   <h2 class="heading">Fotoğraf <span>Galerisi.</span></h2>
+  </div>
+  <div class="gallery-grid">
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=700" alt="Sinema" loading="lazy"></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=700" alt="Film seti" loading="lazy"></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=700" alt="Film kamera" loading="lazy"></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=700" alt="Sinema salonu" loading="lazy"></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=700" alt="Film gösterimi" loading="lazy"></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=700" alt="Kamera" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
 <section class="contact" id="iletisim">
-<div class="wrap">
-<div class="section-label">BİZİMLE İLETİŞİME GEÇİN</div>
-<h2>Birlikte Yeni Bir<br><span style="color:#d6b16d">Hikâye Yazalım.</span></h2>
-<p>Proje, iş birliği ve tüm sorularınız için bize ulaşın.</p>
-<a class="button" href="mailto:afmofficialll@gmail.com">BİZE ULAŞIN</a>
-</div>
+ <div class="wrap reveal">
+  <div class="label">BİZİMLE İLETİŞİME GEÇİN</div>
+  <h2 class="heading">Birlikte Yeni Bir<br><span>Hikâye Yazalım.</span></h2>
+  <p class="section-description">
+   Proje, iş birliği ve tüm sorularınız için AFM Yapım ekibiyle iletişime geçin.
+  </p>
+  <a href="mailto:afmofficialll@gmail.com" class="button">BİZE ULAŞIN <span>↗</span></a>
+  <div class="contact-details">
+   <div><strong>E-POSTA</strong>afmofficialll@gmail.com</div>
+   <div><strong>WEB</strong>www.afmyapim.com</div>
+   <div><strong>İŞ BİRLİĞİ</strong>Proje ve yapım teklifleri</div>
+  </div>
+ </div>
 </section>
+
 </main>
-<footer><div class="footer-inner"><span>© 2026 AFM YAPIM · TÜM HAKLARI SAKLIDIR.</span><span>HİKÂYELER HAYAT BULUR.</span></div></footer>
+
+<footer>
+ <div class="footer-inner">
+  <div class="footer-logo">AFM YAPIM</div>
+  <span>© 2026 AFM YAPIM · TÜM HAKLARI SAKLIDIR.</span>
+  <span>HİKÂYELER HAYAT BULUR.</span>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+
+<script>
+/* LOADER */
+window.addEventListener("load",()=>{
+ setTimeout(()=>document.getElementById("loader").classList.add("hide"),500);
+});
+
+/* HEADER */
+const header=document.getElementById("header");
+window.addEventListener("scroll",()=>{
+ header.classList.toggle("scrolled",window.scrollY>50);
+});
+
+/* MOBILE MENU */
+const menuBtn=document.getElementById("menuBtn");
+const navMenu=document.getElementById("navMenu");
+menuBtn.addEventListener("click",()=>{
+ const open=navMenu.classList.toggle("open");
+ menuBtn.textContent=open?"✕":"☰";
+ menuBtn.setAttribute("aria-expanded",String(open));
+});
+navMenu.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navMenu.classList.remove("open");
+  menuBtn.textContent="☰";
+  menuBtn.setAttribute("aria-expanded","false");
+ });
+});
+
+/* SCROLL ANIMATIONS */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
 </body>
 </html>
