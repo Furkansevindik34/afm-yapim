@@ -5321,7 +5321,7 @@ loadSettings();
 
     <form id="afm-oyuncu-form"
       action="https://formsubmit.co/afmofficialll@gmail.com"
-      method="POST">
+      method="POST" enctype="multipart/form-data">
 
       <input type="hidden" name="_subject"
         value="AFM Yapım - Yeni Oyuncu Başvurusu">
@@ -5367,6 +5367,14 @@ loadSettings();
       <label>Kendinizi Tanıtın</label>
       <textarea name="Kendini Tanıtma"
         placeholder="Oyunculuk deneyiminiz, yetenekleriniz ve kendiniz hakkında..."></textarea>
+
+      <label>Portre Fotoğrafı * (JPG veya PNG, en fazla 5 MB)</label>
+      <input type="file" id="afm-portre" name="Portre Fotoğrafı"
+        accept="image/jpeg,image/png" required>
+
+      <label>Tam Boy Fotoğrafı (İsteğe bağlı, JPG veya PNG, en fazla 5 MB)</label>
+      <input type="file" id="afm-tamboy" name="Tam Boy Fotoğrafı"
+        accept="image/jpeg,image/png">
 
       <label style="display:flex;gap:9px;align-items:flex-start;color:#aaa;line-height:1.5">
         <input type="checkbox" name="Açık Rıza"
@@ -5420,6 +5428,30 @@ loadSettings();
     e.preventDefault();
 
     if(!form.reportValidity()) return;
+
+    const portre = document.getElementById("afm-portre").files[0];
+    const tamboy = document.getElementById("afm-tamboy").files[0];
+    const fotoDosyalari = [portre, tamboy].filter(Boolean);
+    const izinliTurler = ["image/jpeg", "image/png"];
+
+    for (const dosya of fotoDosyalari) {
+      if (!izinliTurler.includes(dosya.type)) {
+        message.style.color = "#ff9999";
+        message.textContent = "Lütfen yalnızca JPG veya PNG fotoğraf yükleyin.";
+        return;
+      }
+      if (dosya.size > 5 * 1024 * 1024) {
+        message.style.color = "#ff9999";
+        message.textContent = "Her fotoğraf en fazla 5 MB olabilir.";
+        return;
+      }
+    }
+
+    if (fotoDosyalari.reduce((toplam, dosya) => toplam + dosya.size, 0) > 10 * 1024 * 1024) {
+      message.style.color = "#ff9999";
+      message.textContent = "Fotoğrafların toplam boyutu 10 MB'ı geçemez.";
+      return;
+    }
 
     submit.disabled = true;
     submit.textContent = "GÖNDERİLİYOR...";
