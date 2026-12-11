@@ -5208,5 +5208,249 @@ loadSettings();
 </script>
 
 
+
+<!-- AFM YAPIM OYUNCU BAŞVURU POPUP -->
+<style>
+#afm-oyuncu-popup {
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(8px);
+}
+#afm-oyuncu-popup.active {display:flex}
+.afm-form-box {
+  position:relative;
+  width:100%;
+  max-width:560px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:35px;
+  background:#101010;
+  border:1px solid #c99a3d;
+  color:white;
+  box-shadow:0 20px 80px #000;
+}
+.afm-form-box h2 {
+  color:#e8c477;
+  font-family:Georgia,serif;
+  font-size:30px;
+  margin-bottom:8px;
+}
+.afm-form-box p {
+  color:#aaa;
+  font-size:13px;
+  margin-bottom:22px;
+}
+.afm-form-box label {
+  display:block;
+  color:#d8b66d;
+  font-size:12px;
+  margin:13px 0 6px;
+}
+.afm-form-box input,
+.afm-form-box select,
+.afm-form-box textarea {
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#1c1c1c;
+  border:1px solid #383838;
+  border-radius:3px;
+  outline:none;
+}
+.afm-form-box input:focus,
+.afm-form-box select:focus,
+.afm-form-box textarea:focus {
+  border-color:#c99a3d;
+}
+.afm-form-box textarea {
+  min-height:85px;
+  resize:vertical;
+}
+.afm-form-close {
+  position:absolute;
+  right:15px;
+  top:10px;
+  color:#e8c477;
+  background:none;
+  font-size:30px;
+  cursor:pointer;
+}
+.afm-submit {
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  background:#c99a3d;
+  color:#080808;
+  font-weight:bold;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+.afm-submit:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+.afm-form-message {
+  margin-top:15px;
+  font-size:13px;
+  text-align:center;
+}
+@media(max-width:500px) {
+  .afm-form-box {padding:25px 18px}
+  .afm-form-box h2 {font-size:25px}
+}
+</style>
+
+<div id="afm-oyuncu-popup" role="dialog"
+     aria-modal="true" aria-labelledby="afm-form-title">
+  <div class="afm-form-box">
+    <button type="button" class="afm-form-close"
+      id="afm-form-close" aria-label="Kapat">×</button>
+
+    <div style="color:#c99a3d;font-size:11px;letter-spacing:4px;margin-bottom:12px">
+      AFM YAPIM • 1996'DAN BERİ
+    </div>
+
+    <h2 id="afm-form-title">Oyuncu Başvurusu</h2>
+    <p>Yeni projelerimizde yer almak için başvurunu bize ilet.</p>
+
+    <form id="afm-oyuncu-form"
+      action="https://formsubmit.co/afmofficialll@gmail.com"
+      method="POST">
+
+      <input type="hidden" name="_subject"
+        value="AFM Yapım - Yeni Oyuncu Başvurusu">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+
+      <label>Ad Soyad *</label>
+      <input type="text" name="Ad Soyad" required maxlength="100">
+
+      <label>Telefon Numarası *</label>
+      <input type="tel" name="Telefon" required
+        placeholder="05XX XXX XX XX">
+
+      <label>E-posta Adresi *</label>
+      <input type="email" name="E-posta" required>
+
+      <label>Yaş *</label>
+      <input type="number" name="Yaş" min="5" max="100" required>
+
+      <label>Boy (cm)</label>
+      <input type="number" name="Boy" min="50" max="250">
+
+      <label>Yaşadığınız Şehir *</label>
+      <input type="text" name="Şehir" required>
+
+      <label>Cinsiyet</label>
+      <select name="Cinsiyet">
+        <option value="">Seçiniz</option>
+        <option>Kadın</option>
+        <option>Erkek</option>
+        <option>Belirtmek istemiyorum</option>
+      </select>
+
+      <label>Oyunculuk Deneyiminiz</label>
+      <select name="Oyunculuk Deneyimi">
+        <option value="">Seçiniz</option>
+        <option>Profesyonel deneyimim var</option>
+        <option>Eğitim aldım</option>
+        <option>Amatör deneyimim var</option>
+        <option>İlk kez başvuruyorum</option>
+      </select>
+
+      <label>Kendinizi Tanıtın</label>
+      <textarea name="Kendini Tanıtma"
+        placeholder="Oyunculuk deneyiminiz, yetenekleriniz ve kendiniz hakkında..."></textarea>
+
+      <label style="display:flex;gap:9px;align-items:flex-start;color:#aaa;line-height:1.5">
+        <input type="checkbox" name="Açık Rıza"
+          value="Onaylandı" required
+          style="width:auto;margin-top:3px">
+        <span>Başvuru bilgilerimin oyuncu değerlendirme sürecinde kullanılmasını kabul ediyorum. *</span>
+      </label>
+
+      <button class="afm-submit" id="afm-submit" type="submit">
+        BAŞVURUYU GÖNDER
+      </button>
+
+      <div class="afm-form-message" id="afm-form-message"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const popup = document.getElementById("afm-oyuncu-popup");
+  const close = document.getElementById("afm-form-close");
+  const form = document.getElementById("afm-oyuncu-form");
+  const submit = document.getElementById("afm-submit");
+  const message = document.getElementById("afm-form-message");
+
+  function closePopup(){
+    popup.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  close.addEventListener("click", closePopup);
+
+  popup.addEventListener("click", function(e){
+    if(e.target === popup) closePopup();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && popup.classList.contains("active")){
+      closePopup();
+    }
+  });
+
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }, 700);
+  });
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    if(!form.reportValidity()) return;
+
+    submit.disabled = true;
+    submit.textContent = "GÖNDERİLİYOR...";
+    message.textContent = "";
+
+    try {
+      const response = await fetch(form.action, {
+        method:"POST",
+        body:new FormData(form),
+        headers:{"Accept":"application/json"}
+      });
+
+      if(!response.ok) throw new Error("Gönderim başarısız");
+
+      form.reset();
+      message.style.color = "#8bd49b";
+      message.textContent = "Başvurunuz başarıyla gönderildi. Teşekkür ederiz!";
+      submit.textContent = "BAŞVURU GÖNDERİLDİ";
+
+      setTimeout(closePopup, 3500);
+
+    } catch(error) {
+      message.style.color = "#ff9999";
+      message.textContent = "Gönderim başarısız oldu. Lütfen tekrar deneyin.";
+      submit.disabled = false;
+      submit.textContent = "TEKRAR DENE";
+    }
+  });
+})();
+</script>
+<!-- AFM YAPIM OYUNCU BAŞVURU POPUP SON -->
+
 </body>
 </html>
